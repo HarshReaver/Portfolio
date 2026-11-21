@@ -81,11 +81,11 @@ html,body{{margin:0;width:1200px;height:630px;overflow:hidden;background:#06061c
 .cap{{position:absolute;text-transform:uppercase;font-weight:700;color:#0b0716;border:4px solid #0b0716;padding:8px 18px}}
 .y{{left:70px;top:58px;background:#ffe14d;font-size:38px;box-shadow:8px 8px 0 #ff2d55;transform:rotate(-1.5deg)}}
 .w{{right:70px;bottom:46px;background:#fff;font-size:34px;box-shadow:8px 8px 0 #19e3ff;transform:rotate(1.2deg)}}
-h1{{position:absolute;left:70px;top:130px;margin:0;font-size:132px;line-height:1;color:#fff;text-transform:uppercase;
+h1{{position:absolute;left:70px;top:70px;margin:0;font-size:132px;line-height:1;color:#fff;text-transform:uppercase;
 text-shadow:-5px 0 #ff2d55,5px 0 #19e3ff}}
 </style></head><body><img class="art" src="{url(TMP / 'hero_full.png')}">
-<div class="cap y">Meanwhile, in Mumbai...</div><h1>Harsh Verma</h1>
-<div class="cap w">...a model is learning. So is Harsh.</div></body></html>"""
+<h1>Harsh Verma</h1>
+<div class="cap w">Data science and machine learning. Mumbai.</div></body></html>"""
     page = TMP / "og.html"
     page.write_text(html, encoding="utf-8")
     shoot(url(page), TMP / "og.png", 1200, 630)

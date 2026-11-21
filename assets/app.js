@@ -1,11 +1,7 @@
-// harver.in: menu, email, contact form, panel print-in, analytics consent.
+// harver.in: menu, email, contact form, motion, live LeetCode, GoatCounter.
 (function () {
   "use strict";
 
-  // Google Analytics 4 measurement ID. Empty = no analytics and no cookie bar.
-  var GA_ID = "G-LHD2E6JC1V";
-  var LIVE_HOST = "harver.in";
-  var CONSENT_KEY = "harver-analytics";
 
   // Email is assembled here so it never appears as plain text in the HTML.
   var EMAIL = ["harshkrish2323", "gmail.com"].join("@");
@@ -106,7 +102,7 @@
         doneBox.hidden = false;
         doneBox.focus();
       }).catch(function () {
-        showError("That did not send. Check your connection and try again, or email me at " + EMAIL + ".");
+        showError("That did not send. Oops. Check your connection and try again, or email me at " + EMAIL + ".");
       }).then(function () {
         sendBtn.disabled = false;
         sendBtn.textContent = "Send message";
@@ -119,21 +115,135 @@
     });
   }
 
-  // Panels print in once as they scroll into view
-  var panels = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -8% 0px" });
-    panels.forEach(function (p) { io.observe(p); });
-  } else {
-    panels.forEach(function (p) { p.classList.add("in"); });
+  // ---------- Motion (all of it is skipped when the visitor asks for reduced motion) ----------
+  var still = !window.matchMedia || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // Count a number up from zero. Keeps the decimals written in the HTML.
+  function countUp(el, to, dec, ms) {
+    if (still) { el.textContent = to.toFixed(dec); return; }
+    var t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min(1, (t - t0) / (ms || 1400)), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = (to * e).toFixed(dec);
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
   }
 
-  // Analytics: only with an ID, only after "yes", only on the live host
-  var bar = $("consent"), settings = $("cookie-settings");
+  // Name: split into letters so they can rise in, then glitch once
+  var name = $("name");
+  if (name && !still) {
+    name.setAttribute("aria-label", name.textContent);
+    name.innerHTML = name.textContent.split("").map(function (c, i) {
+      return c === " " ? " " : '<span class="ch" aria-hidden="true" style="--i:' + i + '">' + c + "</span>";
+    }).join("");
+    name.classList.add("boot");
+    name.addEventListener("pointerenter", function () {
+      name.classList.remove("zap"); void name.offsetWidth; name.classList.add("zap");
+    });
+  }
+
+  // Things that animate when they scroll into view: panels, headings, bars, counters
+  var watch = document.querySelectorAll(".reveal, h2.cap, .bars, [data-count]");
+  function show(el) {
+    el.classList.add("in");
+    if (el.hasAttribute("data-count")) countUp(el, parseFloat(el.getAttribute("data-count")), +(el.getAttribute("data-dec") || 0));
+  }
+  if ("IntersectionObserver" in window && !still) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -10% 0px" });
+    watch.forEach(function (el) { io.observe(el); });
+  } else {
+    watch.forEach(show);
+  }
+
+  // Scroll: progress bar and skyline parallax
+  var progressBar = document.querySelector(".progress"), art = document.querySelector(".cover-art"), coverText = document.querySelector(".cover-text");
+  var ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    if (progressBar) progressBar.style.transform = "scaleX(" + (max > 0 ? y / max : 0) + ")";
+    if (!still && y < innerHeight * 1.5) {
+      if (art) art.style.transform = "translateY(" + (y * -0.12) + "px) scale(" + (1 + y / 2500) + ")";
+      if (coverText) coverText.style.transform = "translateY(" + (y * 0.25) + "px)";
+      if (coverText) coverText.style.opacity = String(Math.max(0, 1 - y / (innerHeight * 0.9)));
+    }
+  }
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  // Pointer effects, only with a mouse: screenshot frames tilt, buttons lean toward the cursor
+  if (fine && !still) {
+    document.querySelectorAll(".frame").forEach(function (fr) {
+      fr.addEventListener("pointermove", function (e) {
+        var r = fr.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        fr.style.transform = "perspective(900px) rotateY(" + (x * 7) + "deg) rotateX(" + (-y * 7) + "deg) translateY(-4px)";
+      });
+      fr.addEventListener("pointerleave", function () { fr.style.transform = ""; });
+    });
+    document.querySelectorAll(".btn").forEach(function (b) {
+      b.addEventListener("pointermove", function (e) {
+        var r = b.getBoundingClientRect();
+        b.style.translate = ((e.clientX - r.left - r.width / 2) * 0.18) + "px " + ((e.clientY - r.top - r.height / 2) * 0.3) + "px";
+      });
+      b.addEventListener("pointerleave", function () { b.style.translate = ""; });
+    });
+  }
+
+  // ---------- Live LeetCode count ----------
+  // Two public mirrors of LeetCode's own numbers (LeetCode itself blocks browser requests), then the last known count.
+  var lcText = $("lc-text"), lcNote = $("lc-note");
+  if (lcText) {
+    var FALLBACK = { total: 211, easy: 132, medium: 73, hard: 6 };
+    var sources = [
+      ["https://leetcode-api-faisalshohag.vercel.app/HarshVVVV", function (d) { return { total: d.totalSolved, easy: d.easySolved, medium: d.mediumSolved, hard: d.hardSolved }; }],
+      ["https://alfa-leetcode-api.onrender.com/HarshVVVV/solved", function (d) { return { total: d.solvedProblem, easy: d.easySolved, medium: d.mediumSolved, hard: d.hardSolved }; }]
+    ];
+    var paint = function (v, live) {
+      lcText.innerHTML = '<span class="lc-num">' + v.total + "</span> problems solved (" +
+        v.easy + " easy, " + v.medium + " medium, " + v.hard + " hard).";
+      lcNote.textContent = live ? "Live from LeetCode." : "LeetCode did not answer, so this is the last count (22 Nov 2026).";
+      lcNote.className = "lc-note" + (live ? " is-live" : "");
+      var num = lcText.querySelector(".lc-num");
+      num.setAttribute("data-count", v.total);
+      if (io && !still) io.observe(num); // counts up when it scrolls into view
+    };
+    var tryNext = function (i) {
+      if (i >= sources.length || !window.fetch) { paint(FALLBACK, false); return; }
+      var done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; tryNext(i + 1); } }, 7000);
+      fetch(sources[i][0]).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) {
+          var v = sources[i][1](d);
+          if (done) return;
+          done = true; clearTimeout(timer);
+          if (typeof v.total === "number") paint(v, true); else tryNext(i + 1);
+        })
+        .catch(function () { if (!done) { done = true; clearTimeout(timer); tryNext(i + 1); } });
+    };
+    tryNext(0);
+  }
+
+  // Visitor stats with GoatCounter: no cookies, so no consent bar, and every visit counts.
+  // Only on the live site, so local previews stay out of the numbers.
+  if (location.hostname === "harver.in" || location.hostname === "www.harver.in") {
+    var gc = document.createElement("script");
+    gc.async = true;
+    gc.src = "https://gc.zgo.at/count.js";
+    gc.setAttribute("data-goatcounter", "https://harver.goatcounter.com/count");
+    document.head.appendChild(gc);
+  }
+
+  // Google Analytics 4 on top, only for visitors who press "Accept all" in the cookie banner.
+  var GA_ID = "G-LHD2E6JC1V", CONSENT_KEY = "harver-cookies";
+  var banner = $("cookie-banner"), cookieBtn = $("cookie-settings");
   function loadGA() {
-    if (!GA_ID || location.hostname !== LIVE_HOST || window.gtag) return;
+    if (location.hostname !== "harver.in" && location.hostname !== "www.harver.in") return;
+    if (window.gtag) return;
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
@@ -145,17 +255,16 @@
   }
   function choose(val) {
     store(CONSENT_KEY, val);
-    bar.hidden = true;
-    if (val === "yes") loadGA();
-    else if (window.gtag) location.reload(); // drop the already loaded tracker
+    banner.hidden = true;
+    if (val === "all") loadGA();
+    else if (window.gtag) location.reload(); // drop the tracker that is already loaded
   }
-  if (GA_ID && bar) {
-    settings.hidden = false;
-    var choice = store(CONSENT_KEY);
-    if (choice === "yes") loadGA();
-    else if (choice !== "no") bar.hidden = false;
-    $("consent-yes").addEventListener("click", function () { choose("yes"); });
-    $("consent-no").addEventListener("click", function () { choose("no"); });
-    settings.addEventListener("click", function () { bar.hidden = false; $("consent-yes").focus(); });
+  if (banner) {
+    var saved = store(CONSENT_KEY);
+    if (saved === "all") loadGA();
+    else if (saved !== "essential") banner.hidden = false;
+    $("cookie-accept").addEventListener("click", function () { choose("all"); });
+    $("cookie-essential").addEventListener("click", function () { choose("essential"); });
+    cookieBtn.addEventListener("click", function () { banner.hidden = false; $("cookie-accept").focus(); });
   }
 })();

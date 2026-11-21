@@ -1,6 +1,6 @@
 # Harsh Verma (harver.in)
 
-> Final-year B.E. Information Technology student at TCET, Mumbai (CGPA 9.25/10). Works on data science and machine learning. Open to a 6-month data science or ML internship, January to June 2027, remote or on-site.
+> Final-year B.E. Information Technology student at TCET, Mumbai (CGPA 9.25/10). Works on data science and machine learning.
 
 ## Machine learning projects
 - Customer churn prediction (BCG X job simulation): class-weighted random forest raised churn recall from 8.2% to 43.7% at 22% precision on a 3,652-customer test set (ROC-AUC 0.698). Code: https://github.com/HarshReaver/BCG-X-CustomerChurn
