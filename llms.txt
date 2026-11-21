@@ -1,0 +1,25 @@
+# Harsh Verma (harver.in)
+
+> Final-year B.E. Information Technology student at TCET, Mumbai (CGPA 9.25/10). Works on data science and machine learning. Open to a 6-month data science or ML internship, January to June 2027, remote or on-site.
+
+## Machine learning projects
+- Customer churn prediction (BCG X job simulation): class-weighted random forest raised churn recall from 8.2% to 43.7% at 22% precision on a 3,652-customer test set (ROC-AUC 0.698). Code: https://github.com/HarshReaver/BCG-X-CustomerChurn
+- Loan approval prediction: 8 classifiers on 614 applicants, 90.3% hold-out accuracy, F1 0.933; chose logistic regression for interpretability. Code: https://github.com/HarshReaver/Loan-Approval-Predictor
+- Dialogue summarizer: fine-tuned T5-small on a 4,000-dialogue SAMSum subset, validation loss 0.380 to 0.350, served with FastAPI. Code: https://github.com/HarshReaver/Learning-Python
+- ML algorithms from scratch in NumPy: linear and logistic regression, KNN.
+
+## Things he built
+- DS Interview Prep Sheet: https://harshreaver.github.io/DS-Interview-Prep-Sheet/
+- Marvel Timelines: https://marvel.harver.in/
+- Resume Builder: https://harshreaver.github.io/Resume-Builder/
+- Form Photo Fixer: https://harshreaver.github.io/Form-Photo-Fixer/
+
+## Certifications
+- Microsoft Certified: Machine Learning Operations Engineer Associate (AI-300), October 2026
+- Microsoft Certified: Azure AI Fundamentals (AI-900), November 2025
+
+## Links
+- Resume (PDF): https://harver.in/Harsh_Verma_Resume.pdf
+- GitHub: https://github.com/HarshReaver
+- LinkedIn: https://www.linkedin.com/in/harsh-verma007/
+- Kaggle: https://www.kaggle.com/harshreaver
