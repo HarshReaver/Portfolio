@@ -176,6 +176,36 @@
   addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 
+  // Artwork motion: the hero cast drifts with scroll and the mouse, the descent path draws itself
+  // through the Models section, and the katakana in Off duty drifts slower than the page.
+  var cast = [].slice.call(document.querySelectorAll(".c")), depth = [0.35, 0.6, 0.25, 0.5, 0.42];
+  var land = document.querySelector(".loss-land"), gdPts = land ? [].slice.call(land.querySelectorAll(".gd-pt")) : [];
+  var kana = document.querySelector(".kana"), offSec = $("offclock");
+  var mx = 0, my = 0, artTick = false;
+  function artFrame() {
+    artTick = false;
+    var y = window.scrollY;
+    cast.forEach(function (c, i) {
+      var d = depth[i % depth.length];
+      c.style.setProperty("--x", (mx * d * 30).toFixed(1) + "px");
+      c.style.setProperty("--y", (-y * d + my * d * 20).toFixed(1) + "px");
+    });
+    if (land) {
+      var r = land.parentNode.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, (innerHeight * 0.85 - r.top) / (r.height * 0.6)));
+      land.style.setProperty("--p", p.toFixed(3));
+      gdPts.forEach(function (pt) { pt.classList.toggle("on", p >= parseFloat(pt.style.getPropertyValue("--i")) - 0.001); });
+    }
+    if (kana && offSec) kana.style.setProperty("--ky", ((innerHeight - offSec.getBoundingClientRect().top) * -0.12).toFixed(1) + "px");
+  }
+  function artQueue() { if (!artTick) { artTick = true; requestAnimationFrame(artFrame); } }
+  if (!still) {
+    addEventListener("scroll", artQueue, { passive: true });
+    addEventListener("resize", artQueue);
+    if (fine) addEventListener("pointermove", function (e) { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; artQueue(); }, { passive: true });
+    artFrame();
+  }
+
   // Pointer effects, only with a mouse: screenshot frames tilt, buttons lean toward the cursor
   if (fine && !still) {
     document.querySelectorAll(".frame").forEach(function (fr) {
