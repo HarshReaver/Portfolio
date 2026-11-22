@@ -2,7 +2,7 @@
 
 ## Design Read
 
-Reading this as: a one-page personal portfolio for recruiters and hiring managers screening data science / ML interns (most of them on phones), in a Spider-Verse comic-page style over a Mumbai night skyline, dial **ENERGY 3 / RHYTHM 3 / MOTION 3**.
+Reading this as: a one-page personal portfolio for recruiters and hiring managers screening data science / ML candidates (most of them on phones), in a Spider-Verse comic-page style over a Mumbai night skyline, dial **ENERGY 3 / RHYTHM 3 / MOTION 3**.
 
 - **ENERGY 3**: the page has to feel like Harsh's LinkedIn banner (v3-glitch), not a template. One loud cover, then readable panels.
 - **RHYTHM 3**: every section is a different comic-page layout (one splash panel plus a strip, a filmstrip of screenshots, a list of small panels, a timeline column, odd-sized personal panels, a form). No two sections share a grid.
@@ -32,7 +32,7 @@ The **comic caption box with a misregistered shadow**: a yellow or white box, 3p
 | Brand icons (Simple Icons 9.21, CC0) next to text labels | The icons are the real logos of the linked sites, so they are relevant; the label keeps each link readable. |
 | Envelope glyph for email | The only generic icon, and it means exactly "email". |
 | Live LeetCode count (two public CORS mirrors of LeetCode's data, then the last known count with a note) | His count changes weekly; a frozen number would go stale. |
-| Game nods: "MISSION PASSED" on form success, "WASTED" on the 404, "Achievement get!" on achievements, "NEW QUEST" on availability | Harsh likes famous game nods (GTA, Minecraft); each one sits on a real event, not as a joke for its own sake. |
+| Game nods: "MISSION PASSED" on form success, "WASTED" on the 404, "Achievement get!" on achievements | Harsh likes famous game nods (GTA, Minecraft); each one sits on a real event, not as a joke for its own sake. |
 | Grain and halftone only inside the hero art | They belong to the banner illustration; the rest of the page stays flat so text stays clean (R-07). |
 | Comic gutters: 20px on phones, 28px on desktop, larger gaps between sections | Gutters separate panels like a printed page; bigger section gaps mark a page turn. |
 
