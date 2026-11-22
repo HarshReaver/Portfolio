@@ -1,7 +1,7 @@
 """Draws the decorative SVGs for harver.in in the banner's ink-and-misprint style.
 Run: python tools/build_art.py   (writes assets/art/*.svg)
 
-  voxel.svg       pixel block (games, Minecraft nod)
+  cube.svg        solved Rubik's cube (he can solve one)
   wasd.svg        W A S D keycaps (games and typing)
   nani.svg        manga speech bubble "なに?!" (anime, Japanese)
   loss.svg        small loss-curve card (machine learning)
@@ -21,34 +21,28 @@ def svg(w, h, body):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{body}</svg>'
 
 
-def face(origin, u, v, base, alts, n=4, seed=1):
-    """Pixel texture on a parallelogram face: origin + i*u + j*v."""
-    rnd = random.Random(seed)
+def stickers(origin, u, v, colour, n=3, gap=0.11):
+    """3x3 stickers on a parallelogram face (origin + a*u + b*v), with dark gaps between them."""
     ox, oy = origin
     out = []
     for i in range(n):
         for j in range(n):
-            c = base if rnd.random() < 0.55 else rnd.choice(alts)
             p = []
-            for a, b in ((i, j), (i + 1, j), (i + 1, j + 1), (i, j + 1)):
+            for a, b in ((i + gap, j + gap), (i + 1 - gap, j + gap), (i + 1 - gap, j + 1 - gap), (i + gap, j + 1 - gap)):
                 p.append(f"{ox + (a * u[0] + b * v[0]) / n:.1f},{oy + (a * u[1] + b * v[1]) / n:.1f}")
-            out.append(f'<polygon points="{" ".join(p)}" fill="{c}"/>')
+            out.append(f'<polygon points="{" ".join(p)}" fill="{colour}" stroke-linejoin="round"/>')
     return "".join(out)
 
 
-def voxel():
-    top = face((24, 38), (36, -20), (36, 20), CYAN, ["#7ff0ff", "#0fb7cf"], seed=3)
-    # side faces: a strip of "grass" on top, purple "dirt" below
-    left = face((24, 38), (36, 20), (0, 42), "#3d2f7a", ["#2a1d6e", "#5a4aa0"], seed=5)
-    right = face((60, 58), (36, -20), (0, 42), "#241a52", ["#170b3d", "#3d2f7a"], seed=7)
-    grass_l = '<polygon points="24,38 60,58 60,66 24,46" fill="#0fb7cf"/>'
-    grass_r = '<polygon points="60,58 96,38 96,46 60,66" fill="#0b98ad"/>'
+def cube():
+    """A solved Rubik's cube: one colour per visible face (he can solve one)."""
     sil = "24,38 60,18 96,38 96,80 60,100 24,80"
-    body = (f'<polygon points="{sil}" transform="translate(6 6)" fill="{RED}"/>'
-            f"{left}{right}{top}{grass_l}{grass_r}"
-            f'<polygon points="{sil}" fill="none" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
-            f'<polyline points="24,38 60,58 96,38 M60,58" fill="none" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
-            f'<line x1="60" y1="58" x2="60" y2="100" stroke="{INK}" stroke-width="3"/>')
+    top = stickers((24, 38), (36, -20), (36, 20), YEL)
+    left = stickers((24, 38), (36, 20), (0, 42), RED)
+    right = stickers((60, 58), (36, -20), (0, 42), CYAN)
+    body = (f'<polygon points="{sil}" transform="translate(6 6)" fill="{WHITE}" fill-opacity=".9"/>'
+            f'<polygon points="{sil}" fill="{INK}"/>{top}{left}{right}'
+            f'<polygon points="{sil}" fill="none" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
     return svg(120, 120, body)
 
 
@@ -116,6 +110,6 @@ def speedlines():
     return svg(1000, 1000, f'<g fill="{WHITE}" fill-opacity=".07">{"".join(out)}</g>')
 
 
-for name, fn in [("voxel", voxel), ("wasd", wasd), ("nani", nani), ("loss", loss), ("epoch", epoch), ("speedlines", speedlines)]:
+for name, fn in [("cube", cube), ("wasd", wasd), ("nani", nani), ("loss", loss), ("epoch", epoch), ("speedlines", speedlines)]:
     (OUT / f"{name}.svg").write_text(fn(), encoding="utf-8")
     print("wrote", name)

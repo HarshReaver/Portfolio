@@ -74,7 +74,7 @@ The banner city alone made the site read as "the LinkedIn banner". Original draw
 
 | Art | Where | Why |
 |---|---|---|
-| Pixel block | Hero cast | Games, a Minecraft nod without copying its art. |
+| Solved Rubik's cube | Hero cast | He can solve one; drawn solved, one colour per face. |
 | W A S D keycaps | Hero cast | Games and typing in one object. |
 | Speech bubble "なに?!" | Hero cast | Anime and learning Japanese. |
 | Loss-curve card | Hero cast | The ML work, in the site's own style. |
