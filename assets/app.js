@@ -283,27 +283,27 @@
     window.gtag("js", new Date());
     window.gtag("config", GA_ID);
   }
-  function show(on) { // while the bar is open, pad the page so it never covers the footer
+  function showBar(on) { // while the bar is open, pad the page so it never covers the footer
     banner.hidden = !on;
     if (!on) banner.classList.remove("cookie-flash");
     document.body.style.paddingBottom = on ? banner.offsetHeight + "px" : "";
   }
   function choose(val) {
     store(CONSENT_KEY, val);
-    show(false);
+    showBar(false);
     if (val === "all") loadGA();
     else if (window.gtag) location.reload(); // drop the tracker that is already loaded
   }
   if (banner) {
     var saved = store(CONSENT_KEY);
     if (saved === "all") loadGA();
-    else if (saved !== "essential") show(true);
-    window.addEventListener("resize", function () { if (!banner.hidden) show(true); });
+    else if (saved !== "essential") showBar(true);
+    window.addEventListener("resize", function () { if (!banner.hidden) showBar(true); });
     $("cookie-accept").addEventListener("click", function () { choose("all"); });
     $("cookie-essential").addEventListener("click", function () { choose("essential"); });
     cookieBtn.addEventListener("click", function () {
       var wasOpen = !banner.hidden;
-      show(true);
+      showBar(true);
       $("cookie-accept").focus();
       if (wasOpen) { // already open: make the answer visible instead of doing nothing
         banner.classList.remove("cookie-flash"); void banner.offsetWidth; banner.classList.add("cookie-flash");
