@@ -2,6 +2,8 @@
 <html lang="en-IN">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' https://gc.zgo.at https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://harver.goatcounter.com https://*.google-analytics.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com; font-src 'self'; connect-src 'self' https://harver.goatcounter.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.g.doubleclick.net https://www.google.com https://api.web3forms.com https://alfa-leetcode-api.onrender.com https://leetcode-api-faisalshohag.vercel.app https://binge.harver.in; media-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harsh Verma: data science and ML projects</title>
 <meta name="description" content="Harsh Verma, Mumbai. Every model is wrong; his are wrong less, and he can show by how much. Churn, loan and summarization models with real numbers, apps that are live, and a resume.">
@@ -21,7 +23,7 @@
 <link rel="icon" href="favicon-32.png?v=1" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
 <link rel="preload" href="assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=14">
+<link rel="stylesheet" href="assets/style.css?v=16">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,7 +50,7 @@
 }
 </script>
 <script>document.documentElement.classList.add("js")</script>
-<script src="assets/app.js?v=10" defer></script>
+<script src="assets/app.js?v=12" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -172,6 +174,22 @@
         </div>
       </article>
       <article class="frame reveal">
+        <img src="assets/img/shot-exam-stash.webp?v=1" width="960" height="600" loading="lazy" alt="Screenshot of Exam Stash: semesters listed down the side, a subject search and the list of semesters">
+        <div class="frame-text">
+          <h3>Exam Stash</h3>
+          <p>Previous-year papers, question banks and notes for TCET IT, first year to semester VII, sorted by semester and subject. The next batch suffers less.</p>
+          <p class="links"><a href="https://stash.harver.in/">Open Exam Stash</a><a href="https://github.com/HarshReaver/Exam-Stash">Source code</a></p>
+        </div>
+      </article>
+      <article class="frame reveal">
+        <img src="assets/img/shot-binge-log.webp?v=1" width="960" height="600" loading="lazy" alt="Screenshot of Binge Log: the title being watched now, then anime series by year with posters and dates">
+        <div class="frame-text">
+          <h3>Binge Log</h3>
+          <p>Every anime, film and web series I have watched, with dates. New titles go in from a private admin page. The posters find themselves.</p>
+          <p class="links"><a href="https://binge.harver.in/">Open Binge Log</a><a href="https://github.com/HarshReaver/Binge-Log">Source code</a></p>
+        </div>
+      </article>
+      <article class="frame reveal">
         <img src="assets/img/shot-resume-builder.webp?v=1" width="960" height="600" loading="lazy" alt="Screenshot of Resume Builder with the form on the left and an A4 preview on the right">
         <div class="frame-text">
           <h3>Resume Builder</h3>
@@ -271,8 +289,8 @@
     <div class="off-grid">
       <article class="panel off off-anime reveal">
         <h3>Anime and webtoons</h3>
-        <p>Purely for fun. Not everything needs a loss function. The full record is on MyAnimeList.</p>
-        <p class="links"><a href="https://myanimelist.net/profile/harsvrrrr">My MyAnimeList</a></p>
+        <p>Purely for fun. Not everything needs a loss function.</p>
+        <p class="off-live" id="anime-live" hidden></p>
       </article>
       <article class="panel off off-games reveal">
         <h3>Video games</h3>
@@ -281,7 +299,6 @@
       <article class="panel off off-marvel reveal">
         <h3>Marvel</h3>
         <p>I mapped every Marvel timeline so nobody has to argue about watch order again. They still argue.</p>
-        <p class="links"><a href="https://marvel.harver.in/">Visit Marvel Timelines</a></p>
       </article>
       <article class="panel off off-jp reveal">
         <h3 lang="en">Learning Japanese <span lang="ja">日本語</span></h3>
@@ -339,9 +356,7 @@
         <ul class="socials">
           <li><a href="https://github.com/HarshReaver"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=2#i-github"/></svg>GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/harsh-verma007/"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=2#i-linkedin"/></svg>LinkedIn</a></li>
-          <li><a href="https://www.kaggle.com/harshreaver"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=2#i-kaggle"/></svg>Kaggle</a></li>
           <li><a href="https://leetcode.com/u/HarshVVVV/"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=2#i-leetcode"/></svg>LeetCode</a></li>
-          <li><a href="https://medium.com/@HarshVVVV"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=2#i-medium"/></svg>Medium</a></li>
           <li><a href="https://www.instagram.com/harsvrrrr/"><svg class="ico" aria-hidden="true"><use href="assets/icons.svg?v=2#i-instagram"/></svg>Instagram</a></li>
         </ul>
       </div>
@@ -358,10 +373,16 @@
       <a href="#top">Back to top</a>
     </p>
   </div>
+  <div class="wrap">
+    <details class="privacy" id="privacy">
+      <summary>Privacy</summary>
+      <p>Visits are counted by GoatCounter, without cookies. Google Analytics runs only after Accept all, and Essential only keeps it off. Messages from the form travel through Web3Forms to my inbox. The LeetCode count comes from a public LeetCode stats service, and the anime line from Binge Log. Nothing is sold.</p>
+    </details>
+  </div>
 </footer>
 
 <div class="cookie" id="cookie-banner" hidden role="region" aria-label="Cookie preferences">
-  <p><strong>Cookies.</strong> harver.in uses Google Analytics cookies to understand how visitors use the site. Choose Accept all to allow them, or Essential only to browse without them. You can change this any time under Cookie settings.</p>
+  <p><strong>Cookies.</strong> harver.in uses cookies to understand how visitors use the site. Choose Accept all to allow them, or Essential only to browse without them. You can change this any time under Cookie settings. <a href="#privacy">Privacy</a></p>
   <div class="cookie-btns">
     <button class="btn btn-small btn-primary" type="button" id="cookie-accept">Accept all</button>
     <button class="btn btn-small" type="button" id="cookie-essential">Essential only</button>

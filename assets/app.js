@@ -263,7 +263,7 @@
   if (location.hostname === "harver.in" || location.hostname === "www.harver.in") {
     var gc = document.createElement("script");
     gc.async = true;
-    gc.src = "https://gc.zgo.at/count.js";
+    gc.src = "https://gc.zgo.at/count.v4.js"; gc.integrity = "sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+"; gc.crossOrigin = "anonymous";
     gc.setAttribute("data-goatcounter", "https://harver.goatcounter.com/count");
     document.head.appendChild(gc);
   }
@@ -283,18 +283,61 @@
     window.gtag("js", new Date());
     window.gtag("config", GA_ID);
   }
+  function show(on) { // while the bar is open, pad the page so it never covers the footer
+    banner.hidden = !on;
+    if (!on) banner.classList.remove("cookie-flash");
+    document.body.style.paddingBottom = on ? banner.offsetHeight + "px" : "";
+  }
   function choose(val) {
     store(CONSENT_KEY, val);
-    banner.hidden = true;
+    show(false);
     if (val === "all") loadGA();
     else if (window.gtag) location.reload(); // drop the tracker that is already loaded
   }
   if (banner) {
     var saved = store(CONSENT_KEY);
     if (saved === "all") loadGA();
-    else if (saved !== "essential") banner.hidden = false;
+    else if (saved !== "essential") show(true);
+    window.addEventListener("resize", function () { if (!banner.hidden) show(true); });
     $("cookie-accept").addEventListener("click", function () { choose("all"); });
     $("cookie-essential").addEventListener("click", function () { choose("essential"); });
-    cookieBtn.addEventListener("click", function () { banner.hidden = false; $("cookie-accept").focus(); });
+    cookieBtn.addEventListener("click", function () {
+      var wasOpen = !banner.hidden;
+      show(true);
+      $("cookie-accept").focus();
+      if (wasOpen) { // already open: make the answer visible instead of doing nothing
+        banner.classList.remove("cookie-flash"); void banner.offsetWidth; banner.classList.add("cookie-flash");
+      }
+    });
   }
+
+  // Privacy links open the note in the footer.
+  document.querySelectorAll('a[href="#privacy"]').forEach(function (a) {
+    a.addEventListener("click", function () { var d = $("privacy"); if (d) d.open = true; });
+  });
+
+  // Off duty: the latest title from Binge Log's public list, built with text nodes only (no HTML from outside).
+  (function () {
+    var box = $("anime-live");
+    if (!box || !window.fetch) return;
+    var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    fetch("https://binge.harver.in/data/list.json", { credentials: "omit", referrerPolicy: "no-referrer" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.items) return;
+        var now = d.items.filter(function (i) { return i.status === "watching"; })[0];
+        var done = d.items.filter(function (i) { return i.status === "watched" && i.to; })
+          .sort(function (a, b) { return a.to < b.to ? 1 : -1; })[0];
+        var pick = now || done;
+        if (!pick || !pick.title) return;
+        var b = document.createElement("b");
+        b.textContent = String(pick.title).slice(0, 120);
+        box.textContent = now ? "Watching now: " : "Last finished: ";
+        box.appendChild(b);
+        var p = now ? [] : String(pick.to).split("-");
+        box.appendChild(document.createTextNode(p[1] ? ", " + MONTHS[+p[1] - 1] + " " + p[0] + "." : "."));
+        box.hidden = false;
+      })
+      .catch(function () { /* stays hidden */ });
+  })();
 })();

@@ -318,3 +318,18 @@ h2.cap { font-size: clamp(1.7rem, 6vw, 2.7rem); margin-bottom: 36px; }
   .js .loss-land .gd-pt.on { opacity: 1; }
 }
 @keyframes cast-in { from { opacity: 0; scale: .5; translate: 0 24px; } }
+
+/* Cookie settings pressed while the bar is already open: one short flash so the press visibly does something */
+@keyframes cookie-flash { 0%, 100% { box-shadow: inset 0 0 0 0 var(--yellow); } 35% { box-shadow: inset 0 0 0 3px var(--yellow); } }
+.cookie.cookie-flash { animation: cookie-flash .9s ease-out 1; }
+@media (prefers-reduced-motion: reduce) { .cookie.cookie-flash { animation: none; outline: 3px solid var(--yellow); outline-offset: -3px; } }
+
+/* Off duty: live line from Binge Log */
+.off-live { margin-top: 10px; color: var(--cyan); font-weight: 600; }
+.off-live b { color: var(--white); }
+
+/* Footer privacy note */
+.privacy { margin-top: 6px; }
+.privacy summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; text-decoration: underline; }
+.privacy summary:hover { text-decoration-color: var(--yellow); text-decoration-thickness: 4px; }
+.privacy p { max-width: 72ch; margin: 2px 0 6px; }
