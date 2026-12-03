@@ -227,7 +227,7 @@ h2.cap { font-size: clamp(1.7rem, 6vw, 2.7rem); margin-bottom: 36px; }
 
 /* Motion: base panel print-in (refined in the v2 block below) */
 @media (prefers-reduced-motion: no-preference) {
-  .js .reveal { opacity: 0; transform: translate(6px, 6px); transition: opacity .45s ease-out, transform .45s ease-out; }
+  .js .reveal { opacity: 0; transform: translate(6px, 6px); transition: opacity .25s ease-out, transform .25s ease-out; }
   .js .reveal.in { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -245,17 +245,17 @@ h2.cap { font-size: clamp(1.7rem, 6vw, 2.7rem); margin-bottom: 36px; }
 .glitch .ch { display: inline-block; }
 .cover-art, .cover-text { will-change: transform; }
 @media (prefers-reduced-motion: no-preference) {
-  .glitch.boot .ch { animation: rise .8s cubic-bezier(.2,.9,.2,1) both; animation-delay: calc(var(--i) * 45ms + .15s); }
-  .glitch.boot { animation: glitch-in 1.3s steps(1) both; }
+  .glitch.boot .ch { animation: rise .45s cubic-bezier(.2,.9,.2,1) both; animation-delay: calc(var(--i) * 25ms + .05s); }
+  .glitch.boot { animation: glitch-in .7s steps(1) both; }
   .glitch.zap { animation: zap .45s steps(1); }
-  .js .reveal { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(28px); transition: opacity .5s ease-out, clip-path .8s cubic-bezier(.7,0,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+  .js .reveal { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(28px); transition: opacity .25s ease-out, clip-path .4s cubic-bezier(.7,0,.2,1), transform .4s cubic-bezier(.2,.8,.2,1); }
   .js .reveal.in { opacity: 1; clip-path: inset(-24px); transform: none; }
-  .js h2.cap { opacity: 0; transform: scale(1.12) rotate(calc(var(--rot) - 4deg)); transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .25s; }
+  .js h2.cap { opacity: 0; transform: scale(1.12) rotate(calc(var(--rot) - 4deg)); transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .15s; }
   .js h2.cap.in { opacity: 1; transform: rotate(var(--rot)); }
-  .js .bars .bar-fill { transition: width 1.3s cubic-bezier(.2,.8,.2,1) .2s; }
+  .js .bars .bar-fill { transition: width .7s cubic-bezier(.2,.8,.2,1) .05s; }
   .js .bars:not(.in) .bar-fill { width: 0 !important; }
-  .strip .reveal:nth-child(2), .frames .reveal:nth-child(3), .off-grid .reveal:nth-child(even) { transition-delay: .12s; }
-  .strip .reveal:nth-child(3), .frames .reveal:nth-child(4) { transition-delay: .24s; }
+  .strip .reveal:nth-child(2), .frames .reveal:nth-child(3), .off-grid .reveal:nth-child(even) { transition-delay: .06s; }
+  .strip .reveal:nth-child(3), .frames .reveal:nth-child(4) { transition-delay: .12s; }
 }
 @keyframes rise { from { transform: translateY(70%) rotate(8deg); opacity: 0; } }
 @keyframes glitch-in {
@@ -311,9 +311,9 @@ h2.cap { font-size: clamp(1.7rem, 6vw, 2.7rem); margin-bottom: 36px; }
   color: transparent; -webkit-text-stroke: 2px rgba(255, 255, 255, .14); letter-spacing: .05em; transform: translateY(var(--ky, 0px)); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .js .c { animation: cast-in .7s cubic-bezier(.2,.8,.2,1) both; }
-  .js .c-nani { animation-delay: 1s; } .js .c-cube { animation-delay: 1.12s; } .js .c-epoch { animation-delay: 1.24s; }
-  .js .c-wasd { animation-delay: 1.36s; } .js .c-loss { animation-delay: 1.48s; }
+  .js .c { animation: cast-in .45s cubic-bezier(.2,.8,.2,1) both; }
+  .js .c-nani { animation-delay: .3s; } .js .c-cube { animation-delay: .36s; } .js .c-epoch { animation-delay: .42s; }
+  .js .c-wasd { animation-delay: .48s; } .js .c-loss { animation-delay: .54s; }
   .js .loss-land .gd-pt { opacity: 0; }
   .js .loss-land .gd-pt.on { opacity: 1; }
 }

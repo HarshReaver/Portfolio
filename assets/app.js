@@ -125,7 +125,7 @@
     var t0 = null;
     function step(t) {
       if (!t0) t0 = t;
-      var p = Math.min(1, (t - t0) / (ms || 1400)), e = 1 - Math.pow(1 - p, 4);
+      var p = Math.min(1, (t - t0) / (ms || 700)), e = 1 - Math.pow(1 - p, 4);
       el.textContent = (to * e).toFixed(dec);
       if (p < 1) requestAnimationFrame(step);
     }
@@ -154,7 +154,7 @@
   if ("IntersectionObserver" in window && !still) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } });
-    }, { rootMargin: "0px 0px -10% 0px" });
+    }, { rootMargin: "0px 0px 10% 0px" }); // start just before a panel scrolls in, so it is ready on arrival
     watch.forEach(function (el) { io.observe(el); });
   } else {
     watch.forEach(show);
