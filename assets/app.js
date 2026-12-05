@@ -341,36 +341,28 @@
       .catch(function () { /* stays hidden */ });
   })();
 
-  // Back at the top (the harver.in name or Back to top): a small achievement slides in once the page gets there,
-  // and leaves after a few seconds or as soon as the visitor scrolls again.
+  // First visit: an achievement slides in shortly after the page lands, stays a few seconds, then leaves.
+  // Shown once per browser. A scroll, wheel or swipe sends it away early, but only after it has been readable for a moment.
   (function () {
-    var box = $("peak");
+    var box = $("peak"), KEY = "harver-peak";
     if (!box) return;
-    var hideT, waitT, waiting = false, shown = false;
+    var seen = null;
+    try { seen = localStorage.getItem(KEY); } catch (e) {}
+    if (seen) return;
+    var shown = false, shownAt = 0, hideT;
     function hide() {
       if (!shown) return;
       shown = false; clearTimeout(hideT);
       box.classList.remove("in"); box.classList.add("out");
-      hideT = setTimeout(function () { box.hidden = true; box.classList.remove("out"); }, 320);
+      setTimeout(function () { box.hidden = true; box.classList.remove("out"); }, 320);
     }
-    function pop() {
-      waiting = false; clearTimeout(waitT); clearTimeout(hideT);
-      box.hidden = false; box.classList.remove("out", "in"); void box.offsetWidth; box.classList.add("in");
-      shown = true;
-      hideT = setTimeout(hide, 3200);
-    }
-    addEventListener("scroll", function () {
-      if (waiting && scrollY < 8) pop();
-      else if (shown && scrollY > 24) hide(); // scrolled away from the top
-    }, { passive: true });
-    // Wheel or swipe while already at the top produces no scroll event, so catch the gesture itself.
-    ["wheel", "touchmove"].forEach(function (ev) { addEventListener(ev, function () { if (shown) hide(); }, { passive: true }); });
-    document.querySelectorAll('a[href="#top"]').forEach(function (a) {
-      a.addEventListener("click", function () {
-        if (scrollY < 8) { pop(); return; }
-        waiting = true; clearTimeout(waitT);
-        waitT = setTimeout(function () { if (scrollY < 8) pop(); else waiting = false; }, 2500); // scroll interrupted: no false claim
-      });
-    });
+    function early() { if (shown && performance.now() - shownAt > 1200) hide(); }
+    setTimeout(function () {
+      box.hidden = false; void box.offsetWidth; box.classList.add("in");
+      shown = true; shownAt = performance.now();
+      try { localStorage.setItem(KEY, "1"); } catch (e) {}
+      hideT = setTimeout(hide, 5000);
+      ["scroll", "wheel", "touchmove"].forEach(function (ev) { addEventListener(ev, early, { passive: true }); });
+    }, 1200);
   })();
 })();
