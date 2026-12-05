@@ -333,3 +333,17 @@ h2.cap { font-size: clamp(1.7rem, 6vw, 2.7rem); margin-bottom: 36px; }
 .privacy summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; text-decoration: underline; }
 .privacy summary:hover { text-decoration-color: var(--yellow); text-decoration-thickness: 4px; }
 .privacy p { max-width: 72ch; margin: 2px 0 6px; }
+
+/* "You've reached the peak": shown when a visitor goes back to the top */
+.peak { position: fixed; top: 76px; right: 16px; z-index: 35; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 32px);
+  padding: 10px 16px 10px 10px; background: var(--ink); color: var(--white); border: 3px solid var(--white); box-shadow: 6px 6px 0 var(--red); }
+.peak[hidden] { display: none; }
+.peak-mark { flex: none; width: 44px; height: 44px; color: var(--white); }
+.peak p { margin: 0; display: grid; gap: 2px; }
+.peak strong { font: 700 1.15rem/1 var(--cond); text-transform: uppercase; letter-spacing: .03em; color: var(--yellow); }
+.peak span { font-size: 1rem; line-height: 1.2; }
+.peak.in { animation: peak-in .45s cubic-bezier(.2, 1.4, .4, 1) both; }
+.peak.out { animation: peak-out .3s ease-in both; }
+@keyframes peak-in { from { transform: translateX(calc(100% + 24px)); } to { transform: none; } }
+@keyframes peak-out { to { transform: translateX(calc(100% + 24px)); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .peak.in, .peak.out { animation: none; } }

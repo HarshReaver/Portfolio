@@ -25,7 +25,7 @@ def url(p):
 
 
 def shoot(target, out, w, h, scale=1, budget=5000):
-    subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--virtual-time-budget={budget}",
+    subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", f"--user-data-dir={TMP / 'profile'}", f"--virtual-time-budget={budget}",
                     f"--force-device-scale-factor={scale}", f"--window-size={w},{h}", f"--screenshot={out}", target],
                    check=True, timeout=180, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -97,14 +97,17 @@ SHOTS = {
     "marvel": "https://marvel.harver.in/",
     "resume-builder": "https://harshreaver.github.io/Resume-Builder/",
     "form-photo-fixer": "https://harshreaver.github.io/Form-Photo-Fixer/",
+    "binge-log": "https://binge.harver.in/",  # fresh profile = Posters view, its default
 }
 
 
-def shots():
+def shots(only=None):
     for name, link in SHOTS.items():
+        if only and name not in only:
+            continue
         out = TMP / f"{name}.png"
-        shoot(link, out, 1280, 800, budget=9000)
-        Image.open(out).convert("RGB").resize((960, 600), Image.LANCZOS).save(IMG / f"shot-{name}.webp", quality=80, method=6)
+        shoot(link, out, 1280, 1100, budget=9000)  # taller window pushes fixed cookie bars below the crop
+        Image.open(out).convert("RGB").crop((0, 0, 1280, 800)).resize((960, 600), Image.LANCZOS).save(IMG / f"shot-{name}.webp", quality=80, method=6)
 
 
 if __name__ == "__main__":

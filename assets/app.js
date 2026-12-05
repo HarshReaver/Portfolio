@@ -340,4 +340,37 @@
       })
       .catch(function () { /* stays hidden */ });
   })();
+
+  // Back at the top (the harver.in name or Back to top): a small achievement slides in once the page gets there,
+  // and leaves after a few seconds or as soon as the visitor scrolls again.
+  (function () {
+    var box = $("peak");
+    if (!box) return;
+    var hideT, waitT, waiting = false, shown = false;
+    function hide() {
+      if (!shown) return;
+      shown = false; clearTimeout(hideT);
+      box.classList.remove("in"); box.classList.add("out");
+      hideT = setTimeout(function () { box.hidden = true; box.classList.remove("out"); }, 320);
+    }
+    function pop() {
+      waiting = false; clearTimeout(waitT); clearTimeout(hideT);
+      box.hidden = false; box.classList.remove("out", "in"); void box.offsetWidth; box.classList.add("in");
+      shown = true;
+      hideT = setTimeout(hide, 3200);
+    }
+    addEventListener("scroll", function () {
+      if (waiting && scrollY < 8) pop();
+      else if (shown && scrollY > 24) hide(); // scrolled away from the top
+    }, { passive: true });
+    // Wheel or swipe while already at the top produces no scroll event, so catch the gesture itself.
+    ["wheel", "touchmove"].forEach(function (ev) { addEventListener(ev, function () { if (shown) hide(); }, { passive: true }); });
+    document.querySelectorAll('a[href="#top"]').forEach(function (a) {
+      a.addEventListener("click", function () {
+        if (scrollY < 8) { pop(); return; }
+        waiting = true; clearTimeout(waitT);
+        waitT = setTimeout(function () { if (scrollY < 8) pop(); else waiting = false; }, 2500); // scroll interrupted: no false claim
+      });
+    });
+  })();
 })();
