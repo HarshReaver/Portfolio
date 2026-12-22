@@ -316,7 +316,7 @@
     a.addEventListener("click", function () { var d = $("privacy"); if (d) d.open = true; });
   });
 
-  // Off duty: the latest title from Binge Log's public list, built with text nodes only (no HTML from outside).
+  // Off duty: how much Binge Log's public list holds and its latest title, built with text nodes only (no HTML from outside).
   (function () {
     var box = $("anime-live");
     if (!box || !window.fetch) return;
@@ -325,6 +325,21 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || !d.items) return;
+        // Watched in full: seen to the end, or up to the newest season. Shows seen in parts do not count (childhood anime with the
+        // green mark, Cartoons, Kids' TV, Discovery and Nat Geo) unless their note says "Watched all of it". Anime movies are movies.
+        var tally = $("watched-live"), n = { movies: 0, series: 0, anime: 0 }, KIND = { film: "movies", movie: "movies", web: "series", anime: "anime" }, PARTS = { cartoons: 1, kids: 1, factual: 1 };
+        d.items.forEach(function (i) {
+          var inParts = (i.mark || PARTS[i.group]) && !/^watched all of it/i.test(i.note || "");
+          if ((i.status === "watched" || i.status === "ongoing") && !inParts && KIND[i.kind]) n[KIND[i.kind]]++;
+        });
+        if (tally && n.movies && n.series && n.anime) {
+          var nums = document.createElement("b");
+          nums.textContent = n.movies.toLocaleString("en-US") + "\u00a0movies, " + n.series.toLocaleString("en-US") + "\u00a0series, " + n.anime.toLocaleString("en-US") + "\u00a0anime";
+          tally.textContent = "Watched in full: ";
+          tally.appendChild(nums);
+          tally.appendChild(document.createTextNode("."));
+          tally.hidden = false;
+        }
         var now = d.items.filter(function (i) { return i.status === "watching"; })[0];
         var done = d.items.filter(function (i) { return i.status === "watched" && i.to; })
           .sort(function (a, b) { return a.to < b.to ? 1 : -1; })[0];

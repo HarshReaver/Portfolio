@@ -327,6 +327,8 @@ h2.cap { font-size: clamp(1.7rem, 6vw, 2.7rem); margin-bottom: 36px; }
 /* Off duty: live line from Binge Log */
 .off-live { margin-top: 10px; color: var(--cyan); font-weight: 600; }
 .off-live b { color: var(--white); }
+#watched-live { margin-bottom: 0; }
+#watched-live + .off-live { margin-top: 4px; }
 
 /* Footer privacy note */
 .privacy { margin-top: 6px; }

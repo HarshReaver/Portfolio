@@ -99,6 +99,7 @@ SHOTS = {
     "form-photo-fixer": "https://harshreaver.github.io/Form-Photo-Fixer/",
     "binge-log": "https://binge.harver.in/",  # fresh profile = Posters view, its default
 }
+NARROW = {"binge-log": 960}  # a narrower window than 1280, so its posters fill the small card
 
 
 def shots(only=None):
@@ -106,8 +107,9 @@ def shots(only=None):
         if only and name not in only:
             continue
         out = TMP / f"{name}.png"
-        shoot(link, out, 1280, 1100, budget=9000)  # taller window pushes fixed cookie bars below the crop
-        Image.open(out).convert("RGB").crop((0, 0, 1280, 800)).resize((960, 600), Image.LANCZOS).save(IMG / f"shot-{name}.webp", quality=80, method=6)
+        w = NARROW.get(name, 1280)
+        shoot(link, out, w, 1100, budget=9000)  # taller window pushes fixed cookie bars below the crop
+        Image.open(out).convert("RGB").crop((0, 0, w, w * 5 // 8)).resize((960, 600), Image.LANCZOS).save(IMG / f"shot-{name}.webp", quality=80, method=6)
 
 
 if __name__ == "__main__":
