@@ -100,6 +100,7 @@ SHOTS = {
     "binge-log": "https://binge.harver.in/",  # fresh profile = Posters view, its default
 }
 NARROW = {"binge-log": 960}  # a narrower window than 1280, so its posters fill the small card
+START = {"binge-log": 111}  # cropped from its tabs down: two whole rows of franchises, and no title count in the search box to go stale
 
 
 def shots(only=None):
@@ -107,9 +108,9 @@ def shots(only=None):
         if only and name not in only:
             continue
         out = TMP / f"{name}.png"
-        w = NARROW.get(name, 1280)
+        w, top = NARROW.get(name, 1280), START.get(name, 0)
         shoot(link, out, w, 1100, budget=9000)  # taller window pushes fixed cookie bars below the crop
-        Image.open(out).convert("RGB").crop((0, 0, w, w * 5 // 8)).resize((960, 600), Image.LANCZOS).save(IMG / f"shot-{name}.webp", quality=80, method=6)
+        Image.open(out).convert("RGB").crop((0, top, w, top + w * 5 // 8)).resize((960, 600), Image.LANCZOS).save(IMG / f"shot-{name}.webp", quality=80, method=6)
 
 
 if __name__ == "__main__":
